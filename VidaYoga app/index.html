@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vida Yoga">
+<meta name="theme-color" content="#a77b60">
+<title>Vida Yoga — Clases</title>
+<link rel="manifest" href="./manifest.json">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#faf7f4;color:#2c2620;min-height:100vh;padding-bottom:80px}
+.hdr{background:#a77b60;color:#fff;padding:14px 18px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.hdr-title{font-size:16px;font-weight:600;display:flex;align-items:center;gap:7px}
+.nav{background:#fff;border-bottom:1px solid #e8e0d8;display:flex;position:sticky;top:50px;z-index:99}
+.ntab{flex:1;padding:11px 4px 9px;border:none;background:transparent;font-size:11px;color:#a89e96;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-bottom:2px solid transparent;font-family:inherit}
+.ntab.active{color:#a77b60;border-bottom-color:#a77b60;font-weight:600}
+.panel{display:none}.panel.active{display:block}
+.meta-bar{background:#fff;border-radius:12px;margin:10px 14px;padding:12px 14px;border:.5px solid #e8e0d8;display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.sec{background:#fff;border-radius:12px;margin:10px 14px;border:.5px solid #e8e0d8;overflow:hidden}
+.sec-head{padding:12px 14px;border-bottom:1px solid #e8e0d8;display:flex;align-items:center;gap:9px}
+.step{width:26px;height:26px;border-radius:50%;background:#eef3ec;color:#527048;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step.pk{background:#fdf5ef;color:#bfa691}
+.sec-title{font-size:13px;font-weight:600;color:#2c2620}
+.sec-sub{font-size:11px;color:#a89e96;margin-top:1px}
+.sec-body{padding:12px 14px}
+.field{margin-bottom:11px}.field:last-child{margin-bottom:0}
+label{font-size:11px;color:#7a6e66;display:block;margin-bottom:4px;font-weight:500}
+input[type=text],input[type=date],textarea,select{width:100%;font-size:13px;color:#2c2620;background:#faf7f4;border:1px solid #e8e0d8;border-radius:8px;padding:9px 11px;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus,select:focus{border-color:#d4b8a8;background:#fff}
+textarea{resize:vertical;min-height:65px;line-height:1.5}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{padding:5px 11px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid #e8e0d8;background:#faf7f4;color:#7a6e66;font-family:inherit}
+.chip.on{background:#eef3ec;color:#527048;border-color:#d0deca;font-weight:500}
+.asana-blk{background:#faf7f4;border:1px solid #e8e0d8;border-radius:8px;padding:10px;margin-bottom:7px;position:relative}
+.asana-num{font-size:10px;font-weight:700;color:#a89e96;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;display:block}
+.asana-del{position:absolute;top:8px;right:10px;background:none;border:none;font-size:20px;color:#a89e96;cursor:pointer;line-height:1;padding:0}
+.mod-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.mod-full{grid-column:span 2}
+.mbadge{font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;display:inline-block;margin-bottom:3px}
+.mk{background:#eef3ec;color:#527048}.me{background:#f5ede6;color:#a77b60}.memb{background:#f0eaf5;color:#7a5a8a}
+.add-asana{width:100%;padding:9px;border:1px dashed #d4c8be;background:transparent;border-radius:8px;font-size:12px;color:#a89e96;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;margin-top:3px}
+.stars-row{display:flex;gap:5px}
+.star{font-size:26px;color:#d4c8be;cursor:pointer;line-height:1}
+.star.on{color:#bfa691}
+.btn-save{width:calc(100% - 28px);margin:10px 14px 20px;padding:14px;background:#a77b60;border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-save:active{background:#8a5c45}
+.search-wrap{padding:10px 14px}
+.search-input{width:100%;padding:9px 11px;background:#fff;border:1px solid #e8e0d8;border-radius:8px;font-size:13px;font-family:inherit;color:#2c2620;outline:none}
+.lib-list{padding:0 14px 14px}
+.swipe-wrap{position:relative;overflow:hidden;border-radius:12px;margin-bottom:9px}
+.del-btn{position:absolute;right:0;top:0;bottom:0;width:80px;background:#c0392b;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.clase-card{background:#fff;border-radius:12px;padding:12px 14px;position:relative;transition:transform .25s ease;touch-action:pan-y;border:.5px solid #e8e0d8;cursor:pointer}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;margin-bottom:4px}
+.card-title{font-size:14px;font-weight:600;color:#2c2620}
+.card-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:#eef3ec;color:#527048;white-space:nowrap}
+.card-meta{font-size:11px;color:#a89e96}
+.card-stars{font-size:12px;color:#bfa691;margin-top:3px}
+.card-hint{font-size:10px;color:#d4b8a8;margin-top:4px}
+.empty-state{text-align:center;padding:44px 20px;color:#a89e96}
+.empty-state p{font-size:13px;line-height:1.6;margin-top:8px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200}
+.overlay.active{display:block}
+.drawer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;z-index:201;transform:translateY(100%);transition:transform .3s ease}
+.drawer.active{transform:translateY(0)}
+.drw-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid #e8e0d8;position:sticky;top:0;background:#fff;z-index:10}
+.drw-title{font-size:16px;font-weight:600;color:#2c2620}
+.drw-cerrar{background:none;border:none;font-size:26px;color:#a89e96;cursor:pointer;line-height:1;padding:0}
+.drw-body{padding:14px 18px 48px}
+.det-sec{margin-bottom:20px}
+.det-sec-title{font-size:11px;font-weight:700;color:#a77b60;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.det-step{width:22px;height:22px;border-radius:50%;background:#eef3ec;color:#527048;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.det-step.pk{background:#fdf5ef;color:#bfa691}
+.det-fila{padding:7px 0;border-bottom:.5px solid #f0ece8}
+.det-fila:last-child{border-bottom:none}
+.det-lbl{font-size:10px;color:#a89e96;font-weight:500;margin-bottom:2px}
+.det-val{font-size:13px;color:#2c2620;line-height:1.5}
+.asana-det{background:#faf7f4;border-radius:8px;padding:9px 11px;margin-bottom:6px;border:.5px solid #e8e0d8}
+.asana-nombres{font-size:13px;font-weight:600;color:#2c2620}
+.asana-nota{font-size:12px;color:#7a6e66;margin-top:2px}
+.asana-mods{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.amod{font-size:10px;padding:2px 8px;border-radius:20px}
+.amod-k{background:#eef3ec;color:#527048}
+.amod-e{background:#f5ede6;color:#a77b60}
+.amod-emb{background:#f0eaf5;color:#7a5a8a}
+.chips-det{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip-det{padding:3px 10px;border-radius:20px;font-size:11px;background:#eef3ec;color:#527048}
+.det-empty{font-size:12px;color:#a89e96;font-style:italic}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(16px);background:#2c2620;color:#fff;padding:9px 18px;border-radius:24px;font-size:13px;opacity:0;transition:all .25s;pointer-events:none;z-index:300;white-space:nowrap}
+.toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#a77b60}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-title"><span style="font-size:18px">✺</span> Vida Yoga</div>
+  <span style="font-size:12px;opacity:.8">Clases</span>
+</header>
+
+<nav class="nav">
+  <button class="ntab active" id="tab-nueva" onclick="mostrarPanel('nueva')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    Nueva clase
+  </button>
+  <button class="ntab" id="tab-mis" onclick="mostrarPanel('mis')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    Mis clases
+  </button>
+</nav>
+
+<div id="panel-nueva" class="panel active">
+  <div class="meta-bar">
+    <div class="field" style="margin:0"><label>Fecha</label><input type="date" id="inp-fecha"></div>
+    <div class="field" style="margin:0"><label>Duración</label>
+      <select id="inp-dur"><option selected>60 min</option><option>75 min</option><option>90 min</option></select>
+    </div>
+    <div class="field" style="margin:0"><label>Tipo</label>
+      <input type="text" id="inp-grupo" placeholder="ej. Hatha, Vinyasa...">
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="step">🧘</div><div><div class="sec-title">Tema e intención</div><div class="sec-sub">El hilo conductor</div></div></div>
+    <div class="sec-body">
+      <div class="field"><label>Tema / Bhavana</label><input type="text" id="inp-tema" placeholder="ej. Apertura del corazón, Enraizar..."></div>
+      <div class="r2">
+        <div class="field"><label>Ciclo lunar</label><input type="text" id="inp-luna" placeholder="ej. Luna nueva en Cáncer"></div>
+        <div class="field"><label>Eje somático</label><input type="text" id="inp-eje" placeholder="ej. Soltar el control..."></div>
+      </div>
+      <div class="field"><label>Frase de apertura</label><textarea id="inp-apertura" placeholder="Lo que querés decir al abrir la clase..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="step">1</div><div><div class="sec-title">Llegada / aterrizaje</div><div class="sec-sub">Seguridad, respiración, entrada al cuerpo</div></div></div>
+    <div class="sec-body">
+      <div class="field"><label>Respiración / pranayama</label>
+        <div class="chips" id="chips-prana">
+          <button class="chip" onclick="toggleChip(this)">Yogica completa</button>
+          <button class="chip" onclick="toggleChip(this)">Ujjayi</button>
+          <button class="chip" onclick="toggleChip(this)">Nadi Shodhana</button>
+          <button class="chip" onclick="toggleChip(this)">Diafragmática</button>
+          <button class="chip" onclick="toggleChip(this)">Kapalabhati</button>
+          <button class="chip" onclick="toggleChip(this)">Bhramari</button>
+          <button class="chip" onclick="toggleChip(this)">Sitali</button>
+          <button class="chip" onclick="toggleChip(this)">Sitkari</button>
+          <button class="chip" onclick="toggleChip(this)">Sama Vritti</button>
+          <button class="chip" onclick="toggleChip(this)">Viloma</button>
+          <button class="chip" onclick="toggleChip(this)">Bhastrika</button>
+          <button class="chip" onclick="toggleChip(this)">Surya Bhedana</button>
+          <button class="chip" onclick="toggleChip(this)">Chandra Bhedana</button>
+          <button class="chip" onclick="toggleChip(this)">Kumbhaka</button>
+          <button class="chip" onclick="toggleChip(this)">Libre</button>
+        </div>
+      </div>
+      <div class="field"><label>Drishti / nota somática</label><input type="text" id="inp-d1" placeholder="ej. Mirada interior..."></div>
+      <div id="asanas-1"></div>
+      <button class="add-asana" onclick="agregarAsana(1)">+ Agregar asana</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="step">2</div><div><div class="sec-title">Calentamiento / activación</div><div class="sec-sub">Movilidad, despertar corporal</div></div></div>
+    <div class="sec-body">
+      <div class="field"><label>Drishti / nota somática</label><input type="text" id="inp-d2" placeholder="ej. Atención en la columna..."></div>
+      <div id="asanas-2"></div>
+      <button class="add-asana" onclick="agregarAsana(2)">+ Agregar asana</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="step">3</div><div><div class="sec-title">Desarrollo</div><div class="sec-sub">Secuencia que construye hacia el pico</div></div></div>
+    <div class="sec-body">
+      <div class="field"><label>Drishti / nota somática</label><input type="text" id="inp-d3" placeholder="ej. Drishti fijo..."></div>
+      <div id="asanas-3"></div>
+      <button class="add-asana" onclick="agregarAsana(3)">+ Agregar asana</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="step pk">✺</div><div><div class="sec-title">Peak pose / punto energético</div><div class="sec-sub">Momento cumbre de la clase</div></div></div>
+    <div class="sec-body">
+      <div class="field"><label>¿Por qué esta es la peak?</label><textarea id="inp-peak" placeholder="Qué intención encarna..."></textarea></div>
+      <div class="field"><label>Drishti / nota somática</label><input type="text" id="inp-d4" placeholder="ej. Fuerza desde el centro..."></div>
+      <div id="asanas-4"></div>
+      <button class="add-asana" onclick="agregarAsana(4)">+ Agregar asana</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="step">5</div><div><div class="sec-title">Descenso</div><div class="sec-sub">Compensar, bajar energía, soltar</div></div></div>
+    <div class="sec-body">
+      <div class="field"><label>Drishti / nota somática</label><input type="text" id="inp-d5" placeholder="ej. Exhalación larga..."></div>
+      <div id="asanas-5"></div>
+      <button class="add-asana" onclick="agregarAsana(5)">+ Agregar asana</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="step">6</div><div><div class="sec-title">Cierre</div><div class="sec-sub">Savasana · Yoga Nidra · Meditación</div></div></div>
+    <div class="sec-body">
+      <div class="field"><label>Formato de cierre</label>
+        <div class="chips" id="chips-cierre">
+          <button class="chip" onclick="toggleChip(this)">Savasana guiada</button>
+          <button class="chip" onclick="toggleChip(this)">Yoga Nidra</button>
+          <button class="chip" onclick="toggleChip(this)">Meditación</button>
+          <button class="chip" onclick="toggleChip(this)">Silencio</button>
+        </div>
+      </div>
+      <div class="field"><label>Palabras de cierre</label><textarea id="inp-cierre-txt" placeholder="Lo que querés dejar..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="step">📝</div><div><div class="sec-title">Post-clase</div><div class="sec-sub">Completar después de dar la clase</div></div></div>
+    <div class="sec-body">
+      <div class="field"><label>¿Cómo respondió el grupo?</label><textarea id="inp-obs" placeholder="Qué funcionó, cómo estaba la energía..."></textarea></div>
+      <div class="r2">
+        <div class="field"><label>¿Qué repetirías?</label><input type="text" id="inp-rep"></div>
+        <div class="field"><label>¿Qué ajustarías?</label><input type="text" id="inp-aj"></div>
+      </div>
+      <div class="field"><label>Valoración</label>
+        <div class="stars-row" id="stars-row">
+          <span class="star" onclick="setStar(1)">★</span>
+          <span class="star" onclick="setStar(2)">★</span>
+          <span class="star" onclick="setStar(3)">★</span>
+          <span class="star" onclick="setStar(4)">★</span>
+          <span class="star" onclick="setStar(5)">★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-save" onclick="guardarClase()">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    Guardar clase
+  </button>
+</div>
+
+<div id="panel-mis" class="panel">
+  <div class="search-wrap">
+    <input class="search-input" type="text" id="inp-buscar" placeholder="Buscar por tema, intención, eje..." oninput="renderMisClases()">
+  </div>
+  <div style="padding:0 14px 10px;display:flex;gap:8px">
+    <button onclick="exportarClases()" style="flex:1;padding:9px;background:#a77b60;border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer">↓ Exportar backup</button>
+    <label style="flex:1;padding:9px;background:#eef3ec;border:none;border-radius:8px;color:#527048;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;text-align:center;display:block">
+      ↑ Importar backup
+      <input type="file" accept=".json" onchange="importarClases(event)" style="display:none">
+    </label>
+  </div>
+  <div class="lib-list" id="lista-clases"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="cerrarDetalle()"></div>
+<div class="drawer" id="drawer">
+  <div class="drw-top">
+    <span class="drw-title" id="drw-titulo"></span>
+    <button class="drw-cerrar" onclick="cerrarDetalle()">×</button>
+  </div>
+  <div class="drw-body" id="drw-body"></div>
+</div>
+
+<div class="toast" id="toast-msg"></div>
+
+<div id="backup-bar" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e8e0d8;padding:12px 14px;z-index:150;display:flex;gap:8px">
+  <button onclick="exportarClases()" style="flex:1;padding:11px;background:#a77b60;border:none;border-radius:10px;color:#fff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer">
+    ↓ Exportar backup
+  </button>
+  <label style="flex:1;padding:11px;background:#eef3ec;border:none;border-radius:10px;color:#527048;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;text-align:center;display:block">
+    ↑ Importar backup
+    <input type="file" accept=".json" onchange="importarClases(event)" style="display:none">
+  </label>
+</div>
+
+<script>
+var starActual = 0;
+var contAsanas = {1:0,2:0,3:0,4:0,5:0};
+var misClases = [];
+var swX = 0;
+
+try {
+  var g = localStorage.getItem('vyc3');
+  if (g) misClases = JSON.parse(g);
+} catch(e) { misClases = []; }
+
+document.getElementById('inp-fecha').valueAsDate = new Date();
+
+function mostrarPanel(cual) {
+  document.getElementById('panel-nueva').className = cual==='nueva' ? 'panel active' : 'panel';
+  document.getElementById('panel-mis').className = cual==='mis' ? 'panel active' : 'panel';
+  document.getElementById('tab-nueva').className = cual==='nueva' ? 'ntab active' : 'ntab';
+  document.getElementById('tab-mis').className = cual==='mis' ? 'ntab active' : 'ntab';
+  if (cual==='mis') renderMisClases();
+}
+
+function toggleChip(el) { el.classList.toggle('on'); }
+
+function leerChips(id) {
+  var r = [];
+  document.querySelectorAll('#'+id+' .chip.on').forEach(function(c){ r.push(c.textContent.trim()); });
+  return r;
+}
+
+function setStar(n) {
+  starActual = n;
+  document.querySelectorAll('#stars-row .star').forEach(function(s,i){ s.className = i<n ? 'star on' : 'star'; });
+}
+
+function agregarAsana(paso) {
+  contAsanas[paso]++;
+  var n = contAsanas[paso];
+  var did = 'ab'+paso+'n'+n;
+  var d = document.createElement('div');
+  d.className = 'asana-blk';
+  d.id = did;
+  d.innerHTML =
+    '<span class="asana-num">Asana '+n+'</span>'+
+    '<button class="asana-del" onclick="document.getElementById(\''+did+'\').remove()">×</button>'+
+    '<div class="r2">'+
+      '<div class="field" style="margin:0"><label>Sánscrito</label><input type="text" class="sk" placeholder="ej. Balasana"></div>'+
+      '<div class="field" style="margin:0"><label>Castellano</label><input type="text" class="cast" placeholder="ej. Postura del niño"></div>'+
+    '</div>'+
+    '<div class="field" style="margin-top:7px"><label>Nota somática</label><input type="text" class="nota" placeholder="ej. Desde el suelo pélvico..."></div>'+
+    '<div class="mod-row">'+
+      '<div><span class="mbadge mk">niños 8-12</span><input type="text" class="kids" placeholder="Variante..."></div>'+
+      '<div><span class="mbadge me">3ª edad</span><input type="text" class="elder" placeholder="Props..."></div>'+
+      '<div class="mod-full" style="margin-top:5px"><span class="mbadge memb">embarazadas</span><input type="text" class="emb" placeholder="Adaptación..."></div>'+
+    '</div>';
+  document.getElementById('asanas-'+paso).appendChild(d);
+}
+
+function leerAsanas(paso) {
+  var r = [];
+  document.querySelectorAll('#asanas-'+paso+' .asana-blk').forEach(function(b){
+    var sk = b.querySelector('.sk').value;
+    var cast = b.querySelector('.cast').value;
+    if (sk||cast) r.push({sk:sk,cast:cast,nota:b.querySelector('.nota').value,kids:b.querySelector('.kids').value,elder:b.querySelector('.elder').value,emb:b.querySelector('.emb').value});
+  });
+  return r;
+}
+
+function guardarClase() {
+  var tema = document.getElementById('inp-tema').value.trim();
+  if (!tema) { mostrarToast('Agregá un tema para guardar',false); return; }
+  var c = {
+    id: Date.now(),
+    fecha: document.getElementById('inp-fecha').value,
+    dur: document.getElementById('inp-dur').value,
+    grupo: document.getElementById('inp-grupo').value,
+    tema: tema,
+    luna: document.getElementById('inp-luna').value,
+    eje: document.getElementById('inp-eje').value,
+    apertura: document.getElementById('inp-apertura').value,
+    prana: leerChips('chips-prana'),
+    d1: document.getElementById('inp-d1').value,
+    d2: document.getElementById('inp-d2').value,
+    d3: document.getElementById('inp-d3').value,
+    peak: document.getElementById('inp-peak').value,
+    d4: document.getElementById('inp-d4').value,
+    d5: document.getElementById('inp-d5').value,
+    cierre: leerChips('chips-cierre'),
+    cierreTxt: document.getElementById('inp-cierre-txt').value,
+    obs: document.getElementById('inp-obs').value,
+    rep: document.getElementById('inp-rep').value,
+    aj: document.getElementById('inp-aj').value,
+    rating: starActual,
+    a1:leerAsanas(1), a2:leerAsanas(2), a3:leerAsanas(3), a4:leerAsanas(4), a5:leerAsanas(5)
+  };
+  misClases.unshift(c);
+  try { localStorage.setItem('vyc3', JSON.stringify(misClases)); } catch(e) { mostrarToast('No se pudo guardar',false); return; }
+  mostrarToast('✺ Clase guardada',true);
+}
+
+function renderMisClases() {
+  var q = (document.getElementById('inp-buscar').value||'').toLowerCase();
+  var fil = misClases.filter(function(c){ return !q||(c.tema||'').toLowerCase().indexOf(q)>-1||(c.eje||'').toLowerCase().indexOf(q)>-1||(c.luna||'').toLowerCase().indexOf(q)>-1; });
+  var el = document.getElementById('lista-clases');
+  if (!fil.length) {
+    el.innerHTML='<div class="empty-state"><div style="font-size:40px">✺</div><p>'+(q?'No encontré clases con ese criterio.':'Todavía no guardaste ninguna clase.\nTocá "Nueva clase" para empezar.')+'</p></div>';
+    return;
+  }
+  var html='';
+  fil.forEach(function(c){
+    var fecha='';
+    if(c.fecha){try{fecha=new Date(c.fecha+'T12:00:00').toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'});}catch(e){fecha=c.fecha;}}
+    var stars=c.rating?'★'.repeat(c.rating):'';
+    var wid='sw'+c.id;
+    html+=
+      '<div class="swipe-wrap" id="'+wid+'">'+
+        '<div class="del-btn" onclick="borrarClase('+c.id+')">Borrar</div>'+
+        '<div class="clase-card" id="card'+c.id+'" ontouchstart="swStart(event,\''+wid+'\')" ontouchend="swEnd(event,\''+wid+'\','+c.id+')">'+
+          '<div class="card-top">'+
+            '<div class="card-title">'+c.tema+'</div>'+
+            '<span class="card-badge">'+(c.grupo||'General')+'</span>'+
+          '</div>'+
+          '<div class="card-meta">'+fecha+(c.dur?' · '+c.dur:'')+(c.eje?' · '+c.eje:'')+'</div>'+
+          (stars?'<div class="card-stars">'+stars+'</div>':'')+
+          '<div class="card-hint">Tocá para ver el detalle →</div>'+
+        '</div>'+
+      '</div>';
+  });
+  el.innerHTML=html;
+}
+
+function borrarClase(id) {
+  if(!confirm('¿Borrar esta clase?')) return;
+  misClases=misClases.filter(function(c){return c.id!==id;});
+  try{localStorage.setItem('vyc3',JSON.stringify(misClases));}catch(e){}
+  renderMisClases();
+  mostrarToast('Clase eliminada',false);
+}
+
+function swStart(e,wid) { swX=e.touches[0].clientX; }
+function swEnd(e,wid,id) {
+  var diff=swX-e.changedTouches[0].clientX;
+  var wrap=document.getElementById(wid);
+  if(!wrap) return;
+  var card=wrap.querySelector('.clase-card');
+  if(!card) return;
+  if(diff>60){ card.style.transform='translateX(-80px)'; }
+  else if(diff<-20){ card.style.transform='translateX(0)'; }
+  else if(Math.abs(diff)<10){ abrirDetalle(id); }
+}
+
+function abrirDetalle(id) {
+  var c=null;
+  for(var i=0;i<misClases.length;i++){ if(misClases[i].id===id){c=misClases[i];break;} }
+  if(!c) return;
+
+  function fmtF(d){ if(!d) return ''; try{return new Date(d+'T12:00:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){return d;} }
+  function fila(lbl,val){ if(!val&&val!==0) return ''; return '<div class="det-fila"><div class="det-lbl">'+lbl+'</div><div class="det-val">'+val+'</div></div>'; }
+  function chipsHtml(arr){ if(!arr||!arr.length) return ''; return '<div class="chips-det">'+arr.map(function(x){return '<span class="chip-det">'+x+'</span>';}).join('')+'</div>'; }
+  function asanasHtml(arr){
+    if(!arr||!arr.length) return '<span class="det-empty">Sin asanas registradas</span>';
+    return arr.map(function(a){
+      var nombres=[a.sk,a.cast].filter(Boolean).join(' / ');
+      var mods='';
+      if(a.kids) mods+='<span class="amod amod-k">niños: '+a.kids+'</span>';
+      if(a.elder) mods+='<span class="amod amod-e">3ª edad: '+a.elder+'</span>';
+      if(a.emb) mods+='<span class="amod amod-emb">emb: '+a.emb+'</span>';
+      return '<div class="asana-det">'+
+        '<div class="asana-nombres">'+nombres+'</div>'+
+        (a.nota?'<div class="asana-nota">'+a.nota+'</div>':'')+
+        (mods?'<div class="asana-mods">'+mods+'</div>':'')+
+      '</div>';
+    }).join('');
+  }
+
+  var h='';
+  h+='<div class="det-sec">';
+  h+=fila('Fecha',fmtF(c.fecha));
+  h+=fila('Duración',c.dur);
+  h+=fila('Grupo',c.grupo);
+  h+=fila('Ciclo lunar',c.luna);
+  h+=fila('Eje somático',c.eje);
+  h+=fila('Frase de apertura',c.apertura);
+  h+='</div>';
+
+  h+='<div class="det-sec"><div class="det-sec-title"><div class="det-step">1</div>Llegada / aterrizaje</div>';
+  if(c.prana&&c.prana.length) h+='<div class="det-fila"><div class="det-lbl">Pranayama</div>'+chipsHtml(c.prana)+'</div>';
+  h+=fila('Nota somática',c.d1);
+  h+=asanasHtml(c.a1);
+  h+='</div>';
+
+  h+='<div class="det-sec"><div class="det-sec-title"><div class="det-step">2</div>Calentamiento / activación</div>';
+  h+=fila('Nota somática',c.d2);
+  h+=asanasHtml(c.a2);
+  h+='</div>';
+
+  h+='<div class="det-sec"><div class="det-sec-title"><div class="det-step">3</div>Desarrollo</div>';
+  h+=fila('Nota somática',c.d3);
+  h+=asanasHtml(c.a3);
+  h+='</div>';
+
+  h+='<div class="det-sec"><div class="det-sec-title"><div class="det-step pk">✺</div>Peak pose</div>';
+  h+=fila('Intención del peak',c.peak);
+  h+=fila('Nota somática',c.d4);
+  h+=asanasHtml(c.a4);
+  h+='</div>';
+
+  h+='<div class="det-sec"><div class="det-sec-title"><div class="det-step">5</div>Descenso</div>';
+  h+=fila('Nota somática',c.d5);
+  h+=asanasHtml(c.a5);
+  h+='</div>';
+
+  h+='<div class="det-sec"><div class="det-sec-title"><div class="det-step">6</div>Cierre</div>';
+  if(c.cierre&&c.cierre.length) h+='<div class="det-fila"><div class="det-lbl">Formato</div>'+chipsHtml(c.cierre)+'</div>';
+  h+=fila('Palabras de cierre',c.cierreTxt);
+  h+='</div>';
+
+  if(c.obs||c.rep||c.aj||c.rating){
+    h+='<div class="det-sec"><div class="det-sec-title">📝 Post-clase</div>';
+    h+=fila('Respuesta del grupo',c.obs);
+    h+=fila('¿Qué repetirías?',c.rep);
+    h+=fila('¿Qué ajustarías?',c.aj);
+    if(c.rating) h+='<div class="det-fila"><div class="det-lbl">Valoración</div><div class="det-val" style="color:#bfa691;font-size:18px">'+'★'.repeat(c.rating)+'</div></div>';
+    h+='</div>';
+  }
+
+  document.getElementById('drw-titulo').textContent=c.tema||'Detalle de clase';
+  document.getElementById('drw-body').innerHTML=h;
+  document.getElementById('overlay').className='overlay active';
+  document.getElementById('drawer').className='drawer active';
+}
+
+function cerrarDetalle(){
+  document.getElementById('overlay').className='overlay';
+  document.getElementById('drawer').className='drawer';
+}
+
+function mostrarToast(msg,ok){
+  var t=document.getElementById('toast-msg');
+  t.textContent=msg;
+  t.className='toast visible'+(ok?' ok':'');
+  setTimeout(function(){t.className='toast';},2800);
+}
+
+function exportarClases() {
+  if (!misClases.length) { mostrarToast('No hay clases para exportar', false); return; }
+  var datos = JSON.stringify(misClases, null, 2);
+  var blob = new Blob([datos], {type: 'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var fecha = new Date().toISOString().split('T')[0];
+  a.href = url;
+  a.download = 'VidaYoga-Clases-' + fecha + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarToast('✺ Backup exportado', true);
+}
+
+function importarClases(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var datos = JSON.parse(e.target.result);
+      if (!Array.isArray(datos)) { mostrarToast('Archivo inválido', false); return; }
+      if (!confirm('Esto va a agregar ' + datos.length + ' clase(s) a tu app. ¿Continuar?')) return;
+      var idsExistentes = misClases.map(function(c){ return c.id; });
+      var nuevas = datos.filter(function(c){ return idsExistentes.indexOf(c.id) === -1; });
+      misClases = datos.concat(misClases.filter(function(c){ return datos.findIndex(function(d){ return d.id === c.id; }) === -1; }));
+      misClases.sort(function(a,b){ return b.id - a.id; });
+      try { localStorage.setItem('vyc3', JSON.stringify(misClases)); } catch(e) {}
+      renderMisClases();
+      mostrarToast('✺ ' + nuevas.length + ' clase(s) importadas', true);
+    } catch(e) {
+      mostrarToast('Error al leer el archivo', false);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+</body>
+</html>
